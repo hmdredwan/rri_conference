@@ -1,0 +1,6 @@
+from django.urls import path
+from rest_framework.routers import SimpleRouter
+from . import views as v
+r = SimpleRouter(trailing_slash=False)
+r.register("users", v.Users); r.register("roles", v.Roles, basename="role"); r.register("conferences", v.Conferences); r.register("papers", v.Papers, basename="paper"); r.register("submission-periods", v.SubmissionPeriods, basename="submission-period"); r.register("admin/registrations", v.AdminRegistrations, basename="admin-registration"); r.register("admin/hero-slides", v.AdminHeroSlides, basename="admin-hero-slide")
+urlpatterns = [path("auth/csrf", v.Csrf.as_view()), path("auth/register", v.Register.as_view()), path("auth/login", v.Login.as_view()), path("auth/me", v.Me.as_view()), path("auth/profile", v.AccountProfile.as_view()), path("auth/password", v.AccountPassword.as_view()), path("auth/set-password", v.SetAccountPassword.as_view()), path("auth/mfa", v.Mfa.as_view()), path("hero-slides", v.PublicHeroSlides.as_view()), path("hero-slides/<int:pk>/image", v.HeroSlideImage.as_view()), path("admin/overview", v.AdminOverview.as_view()), path("admin/profile", v.AdminProfile.as_view()), path("admin/password", v.AdminPassword.as_view())] + r.urls

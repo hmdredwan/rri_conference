@@ -1,0 +1,34 @@
+
+# Python virtual environments
+backend/conf_venv2/
+backend/venv/
+backend/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django
+backend/.env
+backend/db.sqlite3
+backend/staticfiles/
+backend/private_media/
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/.env.*.local
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+*.zip
