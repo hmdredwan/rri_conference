@@ -200,13 +200,10 @@ body:has(.page-hero) .site-header .button--nav:hover { color: var(--ink); backgr
 .hero-layout.page-width { width: min(1320px, calc(100% - 80px)); }
 .hero-image {
   background-color: var(--primary-deep);
-  background-image: none;
+  background-image: url("/river-hero.jpg");
   background-position: center 54%;
   background-size: cover;
   transform: scale(1.01);
-}
-.hero-image.has-fallback {
-  background-image: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=90");
 }
 .hero-slide-image {
   position: absolute;
