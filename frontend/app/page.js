@@ -111,7 +111,6 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [activeAudience, setActiveAudience] = useState(audiences[0].name);
   const [heroSlides, setHeroSlides] = useState([]);
-  const [heroSlidesLoaded, setHeroSlidesLoaded] = useState(false);
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
   const [heroInteracting, setHeroInteracting] = useState(false);
@@ -135,14 +134,12 @@ export default function Home() {
         if (!Array.isArray(slides)) throw new Error("Homepage hero slides returned an invalid response.");
         if (!cancelled) {
           setHeroSlides(slides);
-          setHeroSlidesLoaded(true);
         }
       })
       .catch((error) => {
         if (!cancelled) {
           console.error("Could not load homepage hero slides.", error);
           setHeroSlides([]);
-          setHeroSlidesLoaded(true);
         }
       });
     return () => { cancelled = true; };
@@ -171,7 +168,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className={`hero-image${heroSlidesLoaded && !activeHeroSlide ? " has-fallback" : ""}`}>
+      <div className="hero-image">
           {activeHeroSlide && (
             <img
               alt={activeHeroSlide.alt_text}
